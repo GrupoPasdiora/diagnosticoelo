@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plano de Reconexão | Mel Figueiredo</title>
+<meta name="description" content="Plano personalizado de reconexão a partir do diagnóstico ELO.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Raleway:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --marsala: #8E1430;
+  --marsala-deep: #25070F;
+  --marsala-vivid: #B21D3E;
+  --marsala-soft: #C05063;
+  --gold: #C99A32;
+  --gold-light: #F1C968;
+  --cream: #FFF8EF;
+  --cream-warm: #F2E5D6;
+  --sage: #7BA68A;
+  --charcoal: #2A2424;
+  --charcoal-soft: #4D4242;
+  --text-body: #3D3535;
+  --text-muted: #8A7B7B;
+  --white: #FFFFFF;
+}
+
+*,*::before,*::after { margin: 0; padding: 0; box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; font-size: 18px; -webkit-font-smoothing: antialiased; }
+body {
+  font-family: 'Raleway', sans-serif;
+  font-weight: 300;
+  color: var(--text-body);
+  background: var(--cream);
+  line-height: 1.8;
+}
+a { color: inherit; }
+.page-shell { min-height: 100vh; }
+.topbar {
+  position: absolute;
+  top: 22px;
+  left: 0;
+  right: 0;
+  z-index: 5;
+  display: flex;
+  justify-content: center;
+  padding: 0 24px;
+}
+.topbar-inner {
+  width: min(1040px, 100%);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: rgba(255,248,239,0.84);
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.topbar-link {
+  text-decoration: none;
+  border-bottom: 1px solid rgba(201,169,110,0.45);
+  padding-bottom: 4px;
+}
+.plan-hero {
+  position: relative;
+  min-height: 72vh;
+  display: grid;
+  place-items: center;
+  padding: 120px 24px 70px;
+  background:
+    linear-gradient(160deg, rgba(37,7,15,0.98) 0%, rgba(82,11,27,0.96) 42%, rgba(178,29,62,0.94) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='920' height='620' viewBox='0 0 920 620'%3E%3Crect width='920' height='620' fill='%233A121B'/%3E%3Cg fill='none' stroke='%23EBC36C' stroke-opacity='.18' stroke-width='1.2'%3E%3Cpath d='M95 120 C220 30 360 48 484 128 C610 209 720 235 842 162'/%3E%3Cpath d='M76 306 C220 214 372 224 504 310 C640 398 746 400 858 312'/%3E%3Cpath d='M98 492 C242 410 374 420 510 498 C642 574 766 560 850 486'/%3E%3C/g%3E%3Cg fill='%23EBC36C' fill-opacity='.14'%3E%3Ccircle cx='164' cy='136' r='6'/%3E%3Ccircle cx='506' cy='312' r='7'/%3E%3Ccircle cx='836' cy='160' r='5'/%3E%3Ccircle cx='846' cy='486' r='5'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: cover;
+  background-position: center;
+  color: var(--white);
+  text-align: center;
+}
+.plan-hero-inner { max-width: 760px; position: relative; z-index: 2; }
+.brand-logo-panel {
+  width: min(560px, 82vw);
+  margin: 0 auto 30px;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+.brand-logo {
+  width: 100%;
+  display: block;
+  margin: 0 auto;
+  filter: drop-shadow(0 18px 30px rgba(37,7,15,0.32));
+}
+.brand {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  font-size: 1rem;
+  letter-spacing: 0.4em;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+.brand-sub {
+  font-size: 0.58rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: rgba(255,248,239,0.86);
+  margin-bottom: 42px;
+  text-shadow: 0 1px 12px rgba(37,7,15,0.38);
+}
+.plan-kicker {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(255,248,239,0.84);
+  margin-bottom: 18px;
+}
+.plan-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.55rem, 7vw, 4.7rem);
+  font-weight: 300;
+  line-height: 1.05;
+  margin-bottom: 20px;
+}
+.plan-title em { color: var(--gold-light); font-style: italic; }
+.plan-subtitle {
+  max-width: 640px;
+  margin: 0 auto;
+  color: rgba(255,255,255,0.66);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.28rem;
+  line-height: 1.75;
+}
+.plan-main {
+  background: var(--cream);
+  padding: 58px 24px 74px;
+}
+.plan-section {
+  width: min(980px, 100%);
+  margin: 0 auto;
+}
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 46px;
+}
+.summary-tile {
+  background: var(--white);
+  border: 1px solid rgba(201,169,110,0.18);
+  border-radius: 8px;
+  padding: 22px 20px;
+}
+.summary-label {
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+.summary-value {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.35rem;
+  line-height: 1.25;
+  color: var(--marsala);
+}
+.reading-band {
+  display: grid;
+  grid-template-columns: 0.62fr 1fr;
+  gap: 44px;
+  align-items: start;
+  padding: 42px 0;
+  border-top: 1px solid rgba(201,169,110,0.26);
+  border-bottom: 1px solid rgba(201,169,110,0.26);
+  margin-bottom: 48px;
+}
+.section-kicker {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 14px;
+}
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 500;
+  font-size: clamp(1.9rem, 4vw, 2.6rem);
+  line-height: 1.18;
+  color: var(--charcoal);
+}
+.reading-text {
+  display: grid;
+  gap: 18px;
+  font-size: 1rem;
+  color: var(--text-body);
+}
+.pillar-map {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 52px;
+}
+.pillar-tile {
+  border-radius: 8px;
+  padding: 22px 20px;
+  background: var(--white);
+  border: 1px solid rgba(201,169,110,0.16);
+}
+.pillar-letter {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  margin-bottom: 18px;
+  background: var(--cream-warm);
+  color: var(--marsala);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+.pillar-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.35rem;
+  color: var(--charcoal);
+  margin-bottom: 8px;
+}
+.pillar-role {
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  line-height: 1.7;
+}
+.marked-section {
+  margin-bottom: 58px;
+}
+.marked-header {
+  max-width: 620px;
+  margin-bottom: 24px;
+}
+.marked-groups {
+  display: grid;
+  gap: 14px;
+}
+.marked-group {
+  background: var(--white);
+  border-left: 4px solid var(--gold);
+  border-radius: 0 8px 8px 0;
+  padding: 20px 22px;
+}
+.marked-title {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--marsala);
+  margin-bottom: 12px;
+}
+.marked-list {
+  display: grid;
+  gap: 8px;
+  list-style: none;
+}
+.marked-list li {
+  position: relative;
+  padding-left: 18px;
+  color: var(--text-body);
+  font-size: 0.94rem;
+  line-height: 1.7;
+}
+.marked-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.72em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+.days-header {
+  max-width: 680px;
+  margin-bottom: 24px;
+}
+.days-subtitle {
+  color: var(--text-muted);
+  margin-top: 10px;
+  line-height: 1.8;
+}
+.days-list {
+  display: grid;
+  gap: 16px;
+}
+.day-card {
+  display: grid;
+  grid-template-columns: 112px 1fr;
+  gap: 24px;
+  background: var(--white);
+  border: 1px solid rgba(201,169,110,0.16);
+  border-radius: 8px;
+  padding: 26px;
+}
+.day-number {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.45rem;
+  color: var(--marsala);
+}
+.day-pillar {
+  font-size: 0.67rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--sage);
+  margin-top: 4px;
+}
+.day-theme {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.45rem;
+  line-height: 1.25;
+  color: var(--charcoal);
+  margin-bottom: 8px;
+}
+.day-action,
+.day-question {
+  color: var(--text-body);
+  line-height: 1.75;
+  margin-bottom: 12px;
+}
+.day-question {
+  color: var(--marsala-deep);
+  font-weight: 400;
+}
+.note-field {
+  width: 100%;
+  min-height: 92px;
+  resize: vertical;
+  border: 1px solid rgba(201,169,110,0.28);
+  background: #FBF8F5;
+  border-radius: 6px;
+  padding: 13px 14px;
+  font-family: 'Raleway', sans-serif;
+  color: var(--text-body);
+  line-height: 1.55;
+  outline: none;
+}
+.note-field:focus {
+  border-color: var(--gold);
+  background: var(--white);
+}
+.closing-band {
+  margin-top: 38px;
+  padding: 34px;
+  border-radius: 8px;
+  background: #F9F0EB;
+  border: 1px solid rgba(180,135,110,0.2);
+}
+.closing-band p {
+  color: var(--text-body);
+  line-height: 1.9;
+}
+.plan-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 38px;
+}
+.btn {
+  display: inline-block;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  font-family: 'Raleway', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 17px 28px;
+  border-radius: 0;
+  transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease;
+}
+.btn-primary {
+  background: var(--marsala);
+  color: var(--white);
+}
+.btn-secondary {
+  background: transparent;
+  color: var(--marsala);
+  border: 1px solid rgba(140,107,107,0.36);
+}
+.btn:hover { transform: translateY(-2px); }
+.empty-state {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 40px 24px;
+  background: var(--cream);
+  text-align: center;
+}
+.empty-state-inner { max-width: 560px; }
+.empty-state h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 6vw, 3.4rem);
+  line-height: 1.12;
+  color: var(--charcoal);
+  margin-bottom: 16px;
+}
+.empty-state p {
+  color: var(--text-muted);
+  margin-bottom: 28px;
+}
+
+@media (max-width: 780px) {
+  html { font-size: 17px; }
+  .topbar-inner { gap: 18px; align-items: flex-start; }
+  .plan-hero { min-height: 76vh; padding-top: 132px; }
+  .summary-grid,
+  .reading-band,
+  .pillar-map,
+  .day-card {
+    grid-template-columns: 1fr;
+  }
+  .reading-band { gap: 24px; }
+  .day-card { gap: 12px; padding: 24px; }
+  .closing-band { padding: 26px 22px; }
+}
+
+@media print {
+  body { background: #fff; }
+  .topbar,
+  .plan-actions,
+  .empty-state {
+    display: none !important;
+  }
+  .plan-hero {
+    min-height: auto;
+    padding: 40px 24px;
+    background: #fff;
+    color: var(--charcoal);
+    border-bottom: 1px solid rgba(201,169,110,0.35);
+  }
+  .brand-sub,
+  .plan-subtitle {
+    color: var(--text-body);
+  }
+  .plan-main { padding: 34px 20px; background: #fff; }
+  .summary-tile,
+  .pillar-tile,
+  .marked-group,
+  .day-card,
+  .closing-band {
+    break-inside: avoid;
+    box-shadow: none;
+  }
+}
+</style>
+</head>
+<body>
+<div class="page-shell" id="planShell">
+  <div class="topbar">
+    <div class="topbar-inner">
+      <span>Mel Figueiredo</span>
+      <a class="topbar-link" href="index.html">Refazer diagnóstico</a>
+    </div>
+  </div>
+
+  <header class="plan-hero">
+    <div class="plan-hero-inner">
+      <div class="brand-logo-panel">
+        <img class="brand-logo" src="logo-elo-sem-fundo.png" alt="Diagnóstico ELO">
+      </div>
+      <p class="brand-sub">Mentora de Mulheres</p>
+      <p class="plan-kicker" id="trailType">Plano de Reconexão</p>
+      <h1 class="plan-title" id="heroTitle">Sua trilha de <em>reconexão</em></h1>
+      <p class="plan-subtitle" id="heroSubtitle">Uma sequência personalizada para transformar diagnóstico em prática.</p>
+    </div>
+  </header>
+
+  <main class="plan-main">
+    <section class="plan-section">
+      <div class="summary-grid" id="summaryGrid"></div>
+
+      <div class="reading-band">
+        <div>
+          <p class="section-kicker">Leitura estratégica</p>
+          <h2 class="section-title" id="readingTitle">O que este resultado está mostrando</h2>
+        </div>
+        <div class="reading-text" id="readingText"></div>
+      </div>
+
+      <div class="pillar-map" id="pillarMap"></div>
+
+      <section class="marked-section">
+        <div class="marked-header">
+          <p class="section-kicker">O que você marcou</p>
+          <h2 class="section-title">Seu espelho em palavras</h2>
+        </div>
+        <div class="marked-groups" id="markedGroups"></div>
+      </section>
+
+      <section>
+        <div class="days-header">
+          <p class="section-kicker">7 dias</p>
+          <h2 class="section-title">Sua trilha prática</h2>
+          <p class="days-subtitle" id="daysSubtitle">Faça uma prática por dia. O valor está na honestidade, não na perfeição.</p>
+        </div>
+        <div class="days-list" id="daysList"></div>
+      </section>
+
+      <div class="closing-band">
+        <p class="section-kicker">Fechamento</p>
+        <h2 class="section-title">O próximo movimento</h2>
+        <p id="closingText"></p>
+      </div>
+
+      <div class="plan-actions">
+        <button type="button" class="btn btn-primary" onclick="window.print()">Salvar ou imprimir</button>
+        <a class="btn btn-secondary" href="index.html">Voltar ao diagnóstico</a>
+      </div>
+    </section>
+  </main>
+</div>
+
+<section class="empty-state" id="emptyState" hidden>
+  <div class="empty-state-inner">
+    <h1>Seu plano ainda não foi gerado</h1>
+    <p>Faça o diagnóstico primeiro para que esta página receba seu nome, seus pilares e sua trilha personalizada.</p>
+    <a class="btn btn-primary" href="index.html">Fazer diagnóstico</a>
+  </div>
+</section>
+
+<script>
+const storageKey = 'eloDiagnosticResult';
+const noteStorageKey = 'eloPlanNotes';
+const pillarOrder = ['e', 'l', 'o'];
+
+const pillars = {
+  e: {
+    letter: 'E',
+    title: 'Essência',
+    role: 'Raiz de identidade, voz e verdade. É o ponto que sustenta mensagem, escolha e direção.',
+    root: 'Quando a Essência pede atenção, o negócio pode ficar cheio de ideias, mas sem uma mensagem que sustente escolha. O plano começa pela sua verdade, porque toda estratégia fica frágil quando a mulher por trás dela está tentando caber em uma forma que não é sua.',
+    focus: 'Observe onde você se afasta da sua voz para tentar parecer mais pronta, mais aceita ou mais parecida com o mercado.',
+    close: 'A sua reconexão começa quando você para de tratar sua verdade como detalhe. Ela é a raiz da mensagem, da oferta e da direção.',
+    days: [
+      { theme: 'Voltar para a voz', action: 'Escreva três verdades sobre o que você quer construir e ainda não tem dito com clareza.', question: 'Que parte da sua voz você tem suavizado para ser melhor recebida?' },
+      { theme: 'Reconhecer o que não combina', action: 'Observe uma escolha recente que veio da comparação e não da sua direção interna.', question: 'O que você continua fazendo só porque parece esperado no seu mercado?' },
+      { theme: 'Nomear valores', action: 'Liste cinco valores que precisam aparecer na sua marca, no atendimento e nas decisões.', question: 'O que precisa ser inegociável para o seu negócio continuar parecido com você?' },
+      { theme: 'Limpar a mensagem', action: 'Escreva uma frase simples dizendo quem você ajuda, com o que ajuda e por que isso importa.', question: 'O que ficaria claro se você parasse de tentar explicar tudo ao mesmo tempo?' },
+      { theme: 'Contar uma história real', action: 'Escolha uma experiência que revelou a mulher e a profissional que você está se tornando.', question: 'Que história sua ajuda a cliente certa a se reconhecer?' },
+      { theme: 'Pausar o excesso', action: 'Escolha um formato, promessa ou obrigação que nasceu da comparação e pause por uma semana.', question: 'O que ocupa espaço, mas não sustenta a sua verdade?' },
+      { theme: 'Declarar direção', action: 'Escreva uma direção clara para os próximos trinta dias do seu negócio.', question: 'Qual escolha fica mais simples quando você decide partir da sua Essência?' }
+    ]
+  },
+  l: {
+    letter: 'L',
+    title: 'Liderança',
+    role: 'Presença para decidir, conduzir, comunicar limites e ocupar o próprio lugar.',
+    root: 'Quando a Liderança pede atenção, a mulher já sabe muito, mas se perde entre controle, aprovação e medo de sustentar decisões. O plano começa por presença ativa, porque um negócio não avança quando a autoridade fica sempre em negociação.',
+    focus: 'Observe onde você evita uma decisão, adia uma conversa ou tenta controlar tudo para não lidar com o risco de se posicionar.',
+    close: 'A sua liderança cresce quando você para de esperar certeza total para agir. Presença firme também pode ser sensível, humana e simples.',
+    days: [
+      { theme: 'Ver onde você se esconde', action: 'Liste três situações em que você tem evitado decidir, pedir ou se posicionar.', question: 'Onde você já sabe o que precisa fazer, mas segue esperando mais segurança?' },
+      { theme: 'Tomar uma decisão pequena', action: 'Escolha uma decisão que depende de você e resolva hoje, sem pedir validação extra.', question: 'Que movimento simples devolve autoridade para as suas mãos?' },
+      { theme: 'Observar aprovação', action: 'Perceba uma escolha que você está ajustando para não frustrar alguém.', question: 'O que você faria se não estivesse tentando controlar a reação da outra pessoa?' },
+      { theme: 'Comunicar com firmeza', action: 'Escreva uma fala necessária com respeito, clareza e limite.', question: 'Qual verdade precisa ser dita sem endurecer e sem desaparecer?' },
+      { theme: 'Delegar com presença', action: 'Escolha uma tarefa e defina resultado esperado, prazo e critério de qualidade.', question: 'O que pode sair das suas mãos sem sair da sua liderança?' },
+      { theme: 'Sustentar um limite', action: 'Reorganize um acordo, pedido ou prazo que está drenando energia.', question: 'Que limite protege o negócio e também protege você?' },
+      { theme: 'Assumir condução', action: 'Escreva como você quer liderar pessoas, projetos e decisões daqui para frente.', question: 'Que tipo de líder você escolhe praticar nesta próxima fase?' }
+    ]
+  },
+  o: {
+    letter: 'O',
+    title: 'Organização',
+    role: 'Forma simples para sustentar prioridade, continuidade e energia sem depender do caos.',
+    root: 'Quando a Organização pede atenção, o problema raramente é falta de vontade. O que costuma faltar é forma. O plano começa por estrutura leve, porque criatividade sem direção vira acúmulo, cansaço e sensação de não avançar.',
+    focus: 'Observe onde sua energia se dispersa em tarefas, ideias abertas, demandas soltas e decisões que não viram rotina.',
+    close: 'A sua organização não precisa ser rígida. Ela precisa ser honesta o suficiente para sustentar o que importa sem esgotar você.',
+    days: [
+      { theme: 'Esvaziar a mente', action: 'Escreva tudo que está aberto, pendente ou ocupando espaço no seu pensamento.', question: 'O que está drenando energia só porque ainda não ganhou lugar?' },
+      { theme: 'Escolher prioridade', action: 'Marque apenas três prioridades reais para esta semana.', question: 'O que realmente move o negócio e o que apenas mantém você ocupada?' },
+      { theme: 'Criar rotina mínima', action: 'Defina um bloco fixo para trabalho profundo e proteja esse horário.', question: 'Qual parte do seu dia precisa deixar de ser negociável?' },
+      { theme: 'Fechar ciclos', action: 'Escolha uma pendência pequena e conclua antes de abrir uma nova frente.', question: 'Que finalização simples devolveria sensação de avanço?' },
+      { theme: 'Organizar o fluxo', action: 'Escreva o caminho de uma tarefa importante desde o começo até a entrega.', question: 'Onde o processo costuma quebrar quando tudo depende da sua memória?' },
+      { theme: 'Reduzir excesso', action: 'Pause uma ideia, ferramenta ou demanda que está roubando foco.', question: 'O que parece produtivo, mas está deixando sua energia espalhada?' },
+      { theme: 'Desenhar a semana possível', action: 'Monte uma semana simples com prioridade, execução e descanso.', question: 'Como seria uma rotina que sustenta seu negócio sem apagar você?' }
+    ]
+  }
+};
+
+function escapeHTML(value) {
+  return String(value || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function readStoredResult() {
+  try {
+    const raw = localStorage.getItem(storageKey);
+    return raw ? JSON.parse(raw) : null;
+  } catch (error) {
+    return null;
+  }
+}
+
+function readHashResult() {
+  if (typeof window === 'undefined' || !window.location) return null;
+  const prefix = '#diagnostico=';
+  if (!window.location.hash || !window.location.hash.startsWith(prefix)) return null;
+
+  try {
+    const result = JSON.parse(decodeURIComponent(window.location.hash.slice(prefix.length)));
+    localStorage.setItem(storageKey, JSON.stringify(result));
+    if (window.history && window.history.replaceState) {
+      window.history.replaceState(null, '', window.location.pathname);
+    }
+    return result;
+  } catch (error) {
+    return null;
+  }
+}
+
+function readNotes() {
+  try {
+    return JSON.parse(localStorage.getItem(noteStorageKey) || '{}');
+  } catch (error) {
+    return {};
+  }
+}
+
+function saveNote(id, value) {
+  const notes = readNotes();
+  notes[id] = value;
+  try {
+    localStorage.setItem(noteStorageKey, JSON.stringify(notes));
+  } catch (error) {
+    console.warn('Não foi possível salvar a anotação.', error);
+  }
+}
+
+function uniqElo(keys) {
+  return pillarOrder.filter(key => keys.includes(key));
+}
+
+function orderedUnique(keys) {
+  return keys.filter((key, index, arr) => pillars[key] && arr.indexOf(key) === index);
+}
+
+function formatList(keys) {
+  const names = keys.map(key => pillars[key].title);
+  if (names.length <= 1) return names[0] || '';
+  if (names.length === 2) return names[0] + ' e ' + names[1];
+  return names.slice(0, -1).join(', ') + ' e ' + names[names.length - 1];
+}
+
+function validResult(result) {
+  return result && pillars[result.primaryKey] && result.checkedTexts && result.scores;
+}
+
+function getTrail(result) {
+  const primaryKey = pillars[result.primaryKey] ? result.primaryKey : 'e';
+  const tieKeys = uniqElo(orderedUnique(result.tieKeys || []));
+  const supportKeys = orderedUnique(result.supportKeys || []);
+
+  if (result.isLowDistributedSignal) {
+    return {
+      type: 'root',
+      label: 'Trilha de raiz',
+      keys: ['e'],
+      title: 'Sua trilha começa pela Essência',
+      subtitle: 'Os sinais vieram leves e distribuídos. A entrega não força urgência. Ela começa pela raiz para organizar clareza antes de decisão e rotina.'
+    };
+  }
+
+  if (tieKeys.length === 3) {
+    return {
+      type: 'integral',
+      label: 'Trilha integral',
+      keys: ['e', 'l', 'o'],
+      title: 'Sua trilha trabalha os três pilares',
+      subtitle: 'Essência, Liderança e Organização apareceram juntas. O plano alterna os três pontos para transformar volume de sinal em direção.'
+    };
+  }
+
+  if (tieKeys.length === 2) {
+    return {
+      type: 'combined',
+      label: 'Trilha combinada',
+      keys: tieKeys,
+      title: 'Sua trilha une ' + formatList(tieKeys),
+      subtitle: 'Dois pilares apareceram em atenção. O plano alterna os dois para que a entrega respeite a leitura real do diagnóstico.'
+    };
+  }
+
+  if (supportKeys.length > 0) {
+    const keys = orderedUnique([primaryKey].concat(supportKeys));
+    return {
+      type: 'support',
+      label: 'Trilha com apoio forte',
+      keys,
+      title: 'Sua trilha parte de ' + pillars[primaryKey].title,
+      subtitle: formatList(supportKeys) + ' também apareceu forte. Por isso, o plano inclui esse apoio em vez de reduzir sua leitura a um único ponto.'
+    };
+  }
+
+  return {
+    type: 'single',
+    label: 'Trilha principal',
+    keys: [primaryKey],
+    title: 'Sua trilha começa por ' + pillars[primaryKey].title,
+    subtitle: 'O diagnóstico apontou um pilar principal. O plano aprofunda esse ponto para transformar percepção em prática.'
+  };
+}
+
+function buildReading(result, trail) {
+  const primary = pillars[result.primaryKey] || pillars.e;
+  const nameStart = result.userName ? result.userName + ', sua leitura' : 'Sua leitura';
+  const intensityText = result.intensity && result.intensity.text ? result.intensity.text : 'A intensidade mostra a urgência com que este pilar pede cuidado agora.';
+
+  if (trail.type === 'root') {
+    return [
+      nameStart + ' mostra sinais leves e espalhados. Isso não diminui a importância do diagnóstico. Significa que o melhor começo é fortalecer a raiz antes que o desalinhamento ganhe corpo.',
+      pillars.e.root,
+      intensityText
+    ];
+  }
+
+  if (trail.type === 'integral') {
+    return [
+      nameStart + ' aponta um momento de realinhamento integral. Não é apenas uma questão de rotina, decisão ou mensagem isolada. Os três pilares estão conversando entre si.',
+      'Por isso, a trilha passa por Essência, Liderança e Organização. Primeiro você volta para a voz, depois sustenta presença, depois dá forma ao que escolheu.',
+      intensityText
+    ];
+  }
+
+  if (trail.type === 'combined') {
+    return [
+      nameStart + ' mostra dois pilares pedindo atenção ao mesmo tempo: ' + formatList(trail.keys) + '. Esse tipo de resultado merece uma entrega combinada.',
+      'A trilha alterna os dois pilares para que você enxergue como um influencia o outro no seu negócio e no seu dia a dia.',
+      intensityText
+    ];
+  }
+
+  if (trail.type === 'support') {
+    return [
+      nameStart + ' tem um pilar de entrada claro: ' + primary.title + '. Mas existe apoio forte em ' + formatList(trail.keys.filter(key => key !== result.primaryKey)) + '.',
+      'O plano começa pelo ponto principal e chama o apoio quando ele ajuda a tornar a prática mais realista. Isso deixa a entrega mais precisa e menos genérica.',
+      intensityText
+    ];
+  }
+
+  return [
+    nameStart + ' aponta ' + primary.title + ' como ponto principal de reconexão.',
+    primary.root,
+    intensityText
+  ];
+}
+
+function buildTrailDays(trail) {
+  if (trail.keys.length === 1) {
+    return pillars[trail.keys[0]].days.map((day, index) => ({
+      day: index + 1,
+      pillar: trail.keys[0],
+      theme: day.theme,
+      action: day.action,
+      question: day.question
+    }));
+  }
+
+  const days = [];
+  if (trail.keys.length === 2) {
+    const first = trail.keys[0];
+    const second = trail.keys[1];
+    days.push(fromPillarDay(first, 0, 1));
+    days.push(fromPillarDay(second, 0, 2));
+    days.push(fromPillarDay(first, 1, 3));
+    days.push(fromPillarDay(second, 1, 4));
+    days.push(fromPillarDay(first, 2, 5));
+    days.push(fromPillarDay(second, 2, 6));
+    days.push(integrationDay(trail.keys, 7));
+    return days;
+  }
+
+  const keys = ['e', 'l', 'o'];
+  days.push(fromPillarDay(keys[0], 0, 1));
+  days.push(fromPillarDay(keys[1], 0, 2));
+  days.push(fromPillarDay(keys[2], 0, 3));
+  days.push(fromPillarDay(keys[0], 1, 4));
+  days.push(fromPillarDay(keys[1], 1, 5));
+  days.push(fromPillarDay(keys[2], 1, 6));
+  days.push(integrationDay(keys, 7));
+  return days;
+}
+
+function fromPillarDay(key, sourceIndex, dayNumber) {
+  const source = pillars[key].days[sourceIndex];
+  return {
+    day: dayNumber,
+    pillar: key,
+    theme: source.theme,
+    action: source.action,
+    question: source.question
+  };
+}
+
+function integrationDay(keys, dayNumber) {
+  return {
+    day: dayNumber,
+    pillar: 'integracao',
+    theme: 'Integrar a próxima escolha',
+    action: 'Releia suas respostas dos dias anteriores e escolha uma prática que precisa continuar por mais sete dias.',
+    question: 'Que escolha simples une ' + formatList(keys) + ' na fase que você está vivendo agora?'
+  };
+}
+
+function renderSummary(result, trail) {
+  const intensity = result.intensity && result.intensity.label ? result.intensity.label : 'Personalizada';
+  const values = [
+    { label: 'Diagnóstico', value: result.modeLabel || trail.label },
+    { label: 'Intensidade', value: intensity },
+    { label: 'Pilares trabalhados', value: formatList(trail.keys) }
+  ];
+  document.getElementById('summaryGrid').innerHTML = values.map(item => `
+    <div class="summary-tile">
+      <p class="summary-label">${escapeHTML(item.label)}</p>
+      <p class="summary-value">${escapeHTML(item.value)}</p>
+    </div>
+  `).join('');
+}
+
+function renderPillarMap(trail) {
+  document.getElementById('pillarMap').innerHTML = trail.keys.map((key, index) => {
+    const pillar = pillars[key];
+    const role = index === 0 ? 'Ponto de entrada' : 'Pilar de apoio';
+    return `
+      <div class="pillar-tile">
+        <div class="pillar-letter">${escapeHTML(pillar.letter)}</div>
+        <h3 class="pillar-name">${escapeHTML(pillar.title)}</h3>
+        <p class="pillar-role"><strong>${escapeHTML(role)}.</strong> ${escapeHTML(pillar.role)}</p>
+      </div>
+    `;
+  }).join('');
+}
+
+function renderMarkedGroups(result, trail) {
+  const checkedTexts = result.checkedTexts || {};
+  const orderedKeys = orderedUnique(trail.keys.concat(pillarOrder));
+  const groups = orderedKeys
+    .filter(key => checkedTexts[key] && checkedTexts[key].length)
+    .map(key => `
+      <div class="marked-group">
+        <p class="marked-title">${escapeHTML(pillars[key].title)}</p>
+        <ul class="marked-list">
+          ${checkedTexts[key].map(text => `<li>${escapeHTML(text)}</li>`).join('')}
+        </ul>
+      </div>
+    `);
+
+  document.getElementById('markedGroups').innerHTML = groups.length
+    ? groups.join('')
+    : '<div class="marked-group"><p class="marked-title">Escuta inicial</p><ul class="marked-list"><li>Você marcou poucos sinais. Use esta trilha como prevenção e clareza.</li></ul></div>';
+}
+
+function renderDays(trail) {
+  const notes = readNotes();
+  const days = buildTrailDays(trail);
+  document.getElementById('daysList').innerHTML = days.map(day => {
+    const noteId = 'dia' + day.day;
+    const pillarName = day.pillar === 'integracao' ? 'Integração' : pillars[day.pillar].title;
+    return `
+      <article class="day-card">
+        <div>
+          <p class="day-number">Dia ${day.day}</p>
+          <p class="day-pillar">${escapeHTML(pillarName)}</p>
+        </div>
+        <div>
+          <h3 class="day-theme">${escapeHTML(day.theme)}</h3>
+          <p class="day-action">${escapeHTML(day.action)}</p>
+          <p class="day-question">${escapeHTML(day.question)}</p>
+          <textarea class="note-field" data-note-id="${noteId}" aria-label="Anotações do dia ${day.day}" placeholder="Suas anotações">${escapeHTML(notes[noteId] || '')}</textarea>
+        </div>
+      </article>
+    `;
+  }).join('');
+
+  document.querySelectorAll('[data-note-id]').forEach(field => {
+    field.addEventListener('input', event => {
+      saveNote(event.target.dataset.noteId, event.target.value);
+    });
+  });
+}
+
+function renderPlan(result) {
+  const trail = getTrail(result);
+  const daysLead = result.userName
+    ? result.userName + ', faça uma prática por dia.'
+    : 'Faça uma prática por dia.';
+  const heroTitle = result.userName
+    ? escapeHTML(result.userName) + ', sua trilha de <em>reconexão</em>'
+    : 'Sua trilha de <em>reconexão</em>';
+
+  document.getElementById('trailType').textContent = trail.label;
+  document.getElementById('heroTitle').innerHTML = heroTitle;
+  document.getElementById('heroSubtitle').textContent = trail.subtitle;
+  document.getElementById('readingTitle').textContent = trail.title;
+  document.getElementById('readingText').innerHTML = buildReading(result, trail).map(text => `<p>${escapeHTML(text)}</p>`).join('');
+  document.getElementById('daysSubtitle').textContent = daysLead + ' O valor está na honestidade, não na perfeição.';
+  document.getElementById('closingText').textContent = trail.keys.length > 1
+    ? 'Depois desses 7 dias, escolha apenas um comportamento para manter na semana seguinte. Integração real acontece quando a prática fica simples o suficiente para caber na vida.'
+    : pillars[trail.keys[0]].close;
+
+  renderSummary(result, trail);
+  renderPillarMap(trail);
+  renderMarkedGroups(result, trail);
+  renderDays(trail);
+}
+
+const result = readHashResult() || readStoredResult();
+if (!validResult(result)) {
+  document.getElementById('planShell').hidden = true;
+  document.getElementById('emptyState').hidden = false;
+} else {
+  renderPlan(result);
+}
+</script>
+</body>
+</html>
